@@ -23,7 +23,7 @@ export default function Presentation() {
       pill.style.opacity = "1"; pill.style.width = `${active.offsetWidth}px`; pill.style.transform = `translateX(${active.offsetLeft}px)`;
     }
     const pad = (n: number) => String(n).padStart(2, "0");
-    if (hudTotal) hudTotal.innerHTML = `<b>01</b> / ${pad(slides.length)}`;
+    if (hudTotal) hudTotal.innerHTML = `<b>01</b> of ${pad(slides.length)}`;
     const hudCount = document.querySelector<HTMLElement>(".hud-count b");
 
     slides.forEach(slide => slide.querySelectorAll<HTMLElement>(".r").forEach((el, i) => { el.style.transitionDelay = `${i * 110}ms`; }));

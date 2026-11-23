@@ -36,7 +36,7 @@ The PDF describes a $5M market valuation but supplies no valuation transaction o
 
 The owner subsequently supplied expanded LinkedIn profile text. This supersedes the earlier PDF-only review for projects and volunteering; that first review was incomplete.
 
-- Synapse X CTO: **May 2023–October 2024**, replacing the incorrect October 2025–March 2026. Expanded engineering description and restored the shutdown-link label.
+- Synapse X contributor (role corrected by owner): **May 2023–October 2024**, replacing the incorrect October 2025–March 2026. Expanded engineering description and restored the shutdown-link label.
 - EASI: **March–May 2025**, replacing January–April 2025. Expanded the integration and evidence-routing description.
 - Student Advisor, Youth Engagement: **U.S. Department of Education, October 2022–May 2025, 275 hours** through a school program. Replaced the inaccurate Club Live/Sacramento County entry and gave volunteering a dedicated section. Do not frame this as federal employment or a direct federal appointment.
 - Corrected the security/child-safety timeline to match those project dates.
