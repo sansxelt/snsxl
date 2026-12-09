@@ -166,7 +166,7 @@ export const portfolioMarkup = `
     <div class="steps rail three experience-cards r">
       <div class="card step"><em>May–July 2026, Remote</em><b>Quality Assurance Manager, Do Big Studios</b><span>Transferred from Quataun. Studio portfolio: 38B visits and 145M+ members. Left to build Vraelis. <a href="/evidence/secretverse-role.jpg" target="_blank" rel="noopener noreferrer">QA role screenshot ↗</a></span></div>
       <div class="card step"><em>April–May 2026, Remote</em><b>Operations Manager, Quataun</b><span>Joined after retiring from active Roblox entrepreneurship. Company portfolio: 5.5B+ visits and 19M+ members. <a href="/evidence/quataun-role.jpg" target="_blank" rel="noopener noreferrer">Operations role screenshot ↗</a></span></div>
-      <div class="card step"><em>December 2025–January 2026, California, Remote</em><b><a href="https://www.linkedin.com/in/beamed/details/experience/" target="_blank" rel="noopener noreferrer">Research Intern, Analog Devices</a></b><span>Researched the design portion of circuit testing and component analysis.</span></div>
+      <div class="card step"><em>July–August 2025, California, Remote</em><b><a href="https://www.linkedin.com/in/beamed/details/experience/" target="_blank" rel="noopener noreferrer">Research Intern, Analog Devices</a></b><span>Researched the design portion of circuit testing and component analysis.</span></div>
     </div>
     <a class="go r" href="https://www.linkedin.com/in/beamed/details/experience/" target="_blank" rel="noopener noreferrer">Roles and evidence on LinkedIn ↗</a>
   </div>
