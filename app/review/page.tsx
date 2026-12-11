@@ -2,10 +2,13 @@ import type { Metadata } from "next";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
+import { portfolioMarkup } from "../portfolio-markup";
+import Presentation from "../Presentation";
+import Scene from "../Scene";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Nishanth Dasari | Reviewer portfolio", robots: { index: false, follow: false, nocache: true } };
+export const metadata: Metadata = { title: "Nishanth Dasari | Portfolio", robots: { index: false, follow: false, nocache: true } };
 
 type Box = [number,number,number,number];
 async function evidence(name: string, boxes: Box[] = []) {
@@ -24,35 +27,47 @@ async function evidence(name: string, boxes: Box[] = []) {
     return "data:image/png;base64,"+(await input.png().toBuffer()).toString("base64");
   } catch { return null; } // Never fall back to unredacted originals.
 }
-function Proof({src,label}:{src:string|null,label:string}) {
-  return <figure style={{margin:"20px 0"}}>{src ? <a href={src} download="review-evidence.png"><img src={src} alt={label} style={{maxWidth:"100%",maxHeight:560,objectFit:"contain",borderRadius:8,display:"block"}}/></a> : <p>Evidence currently unavailable.</p>}<figcaption style={{fontSize:14,color:"#b5bdc9",marginTop:8}}>{label}</figcaption></figure>;
+
+const approved: Record<string, Box[]> = {
+  "quataun-role.jpg": [[63,200,37,13],[63,213,43,12]],
+  "secretverse-role.jpg": [[63,194,40,14],[63,208,43,12]],
+  "evade-role.jpg": [[50,58,64,19]],
+  "tiny-lab-role.jpg": [[360,783,196,54],[360,843,225,48]],
+  "roblox-templates.png": [],
+  "stanford.webp": [],
+};
+
+function ageLine(now = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(now);
+  const value = (key: string) => Number(parts.find(p => p.type === key)?.value);
+  const birthdayPassed = value("month") > 10 || (value("month") === 10 && value("day") >= 21);
+  return "I’m " + (value("year") - 2010 - (birthdayPassed ? 0 : 1)) + ".";
 }
-const sectionStyle = {padding:"36px 0",borderTop:"1px solid #30343c",scrollMarginTop:24};
+
 export default async function Review() {
-  const [quataun,secretverse,evade,tiny,templates,stanford] = await Promise.all([
-    evidence("quataun-role.jpg",[[63,200,37,13],[63,213,43,12]]),
-    evidence("secretverse-role.jpg",[[63,194,40,14],[63,208,43,12]]),
-    evidence("evade-role.jpg",[[50,58,64,19]]),
-    evidence("tiny-lab-role.jpg",[[360,783,196,54],[360,843,225,48]]),
-    evidence("roblox-templates.png"),
-    evidence("stanford.webp"),
-  ]);
-  return <main style={{position:"relative",maxWidth:920,margin:"0 auto",padding:"48px 24px 80px",color:"#e6e9ef",lineHeight:1.65,background:"#0b0d12"}}>
-    <p style={{color:"#a5aebd",letterSpacing:".12em",fontSize:12}}>REVIEWER PORTFOLIO</p>
-    <h1 style={{fontSize:"clamp(36px,7vw,64px)",lineHeight:1.1,margin:"16px 0"}}>Nishanth Dasari</h1>
-    <p>Founder of Vraelis. Previously built games, security and child-safety systems.</p>
-    <nav aria-label="Portfolio sections" style={{display:"flex",gap:18,flexWrap:"wrap",margin:"24px 0"}}><a href="#now">Ventures</a><a href="#proof">Roblox</a><a href="#easi">EASI</a><a href="#synapse">Synapse X</a><a href="#path">Education</a></nav>
-    <section id="now" style={sectionStyle}><h2>Ventures</h2><p>Solo founder of Vraelis, building identity, provenance and security for physical AI systems. Targeting a $3M pre-seed by the end of Q2 2027, following discussions with Nassau Street Partners. Founding board member at NIO Trade.</p><p><a href="https://vraelis.com/news/financing-update">Financing update</a> · <a href="https://foremake.com">Foremake</a> · <a href="https://nio.trade">NIO Trade</a></p></section>
-    <section id="proof" style={sectionStyle}><h2>Roblox development</h2><p>4+ years of development; 12.5B+ combined visits across associated experiences; 75+ games and templates created and sold; 417 owned project files and approximately 50 additional projects (founder-reported figures).</p><p>Former operations manager at Quataun. Worked with developers affiliated with Do Big Studios, not directly contracted. The screenshots below retain visible role and verification indicators while redacting the account names.</p>
-    <Proof src={quataun} label="Quataun — operations manager role (account name redacted)"/>
-    <Proof src={secretverse} label="SecretVerse Studio — QA manager role (account name redacted)"/>
-    <Proof src={evade} label="Evade contributor announcement, December 2023 (account name redacted)"/>
-    <Proof src={tiny} label="Tiny Lab Studios owners list (account name redacted)"/>
-    <Proof src={templates} label="Examples of game templates shared on LinkedIn"/>
-    </section>
-    <section id="easi" style={sectionStyle}><h2>EASI Child Safety</h2><p>Contributed to the shared moderation and cross-experience child-safety system. 14,000+ participating experiences and 500,000+ reported bans.</p><p><a href="https://x.com/modfordummies/status/1968072010778759389">Project reference</a></p></section>
-    <section id="synapse" style={sectionStyle}><h2>Synapse X</h2><p>Former contributor to software development, reverse engineering and compatibility. Founder-reported 8.5M+ downloads across paid and pirated copies; retained 15% equity after stepping away.</p><p><a href="https://x.synapse.to">Project shutdown announcement</a></p></section>
-    <section id="path" style={sectionStyle}><h2>Education and research</h2><p>Stanford Pre-Collegiate Product Design, on full tuition aid; research internship at Analog Devices; NASA Space Apps award (reported).</p><Proof src={stanford} label="Stanford Product Design completion certificate, July 18, 2025"/><p><a href="https://www.linkedin.com/in/beamed/details/honors/">LinkedIn honors</a> · <a href="https://www.linkedin.com/in/beamed/details/experience/">LinkedIn experience</a></p></section>
-    <p style={{color:"#a5aebd",fontSize:13}}>Selected reviewer evidence. Original private portfolio and visit administration remain protected.</p>
-  </main>;
+  // Share the original presentation, but never send private evidence URLs,
+  // original account identifiers or school details to an unauthenticated visitor.
+  const images = new Map(await Promise.all(Object.entries(approved).map(async ([name, boxes]) =>
+    [name, await evidence(name, boxes)] as const)));
+  let html = portfolioMarkup.replace("{{AGE_LINE}}", ageLine())
+    .replace(/<figure\b[^>]*>[\s\S]*?<\/figure>/g, figure => {
+      const match = figure.match(/src="\/evidence\/([^"]+)"/);
+      return match && !images.get(match[1]) ? "" : figure;
+    })
+    .replace(/<a\b[^>]*href="\/evidence\/([^"]+)"[^>]*>[\s\S]*?<\/a>/g, (link, name: string) => {
+      const image = images.get(name);
+      if (!image) return "";
+      return link.replace('href="/evidence/' + name + '"', 'href="' + image + '" download="review-evidence.png"')
+        .replace('target="_blank"', '')
+        .replace('src="/evidence/' + name + '"', 'src="' + image + '"');
+    })
+    .replace(/\b(?:href|src)="\/evidence\/[^"]+"/g, 'href="#proof"')
+    .replace(/yksansxel|Tw1/gi, "account name redacted")
+    .replace(/Open original ↗/g, "Download review copy ↗")
+    .replace(/<p class="body r">Born in Mountain View; raised in Northern California\. I live in Folsom now\.<\/p>/, '<p class="body r">Based in Northern California.</p>')
+    .replace(/<p class="body r"><a href="https:\/\/www\.linkedin\.com\/in\/beamed\/details\/education\/"[\s\S]*?<\/p>/, '<p class="body r">High school student and founder.</p>')
+    .replace(/Quality Assurance Manager, Do Big Studios<\/b><span>Transferred from Quataun\./, "Worked with developers affiliated with Do Big Studios</b><span>")
+    .replace(/(\s*<a class="evidence evidence-email[^>]*>[\s\S]*?<\/a>)/g, "");
+  // Keep a legacy reviewer section alias and all existing section anchors.
+  return <><Scene /><div dangerouslySetInnerHTML={{ __html: html }} /><Presentation /></>;
 }
