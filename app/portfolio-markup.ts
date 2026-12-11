@@ -41,13 +41,20 @@ export const portfolioMarkup = `
     <div class="proof-links left r"><a class="go" href="https://vraelis.com/" target="_blank" rel="noopener noreferrer">Vraelis ↗</a><a class="go" href="https://vraelis.com/roadmap" target="_blank" rel="noopener noreferrer">Product roadmap ↗</a><a class="go" href="https://docs.vraelis.com/evidence-and-observations" target="_blank" rel="noopener noreferrer">Contour evidence ↗</a><a class="go" href="https://vraelis.com/download" target="_blank" rel="noopener noreferrer">Prompto downloads ↗</a></div>
   </div>
 
+  <div class="slide" id="ventures">
+    <p class="kicker r">Ventures and advisory roles</p>
+    <h3 class="statement r">Vraelis &amp; <span class="glow" id="nio">NIO Trade.</span></h3>
+    <p class="body r">Solo founder of Vraelis under Foremake, participating in Stripe Startups and targeting a $3M pre-seed by the end of Q2 2027 following discussions with Nassau Street Partners. This is a fundraising target, not a statement that funds have been received.</p>
+    <p class="body r">Founding board member (advisory) at NIO Trade, focused on founder perspective, partnerships and introductions. A founder-supplied acceptance-email screenshot dated December 4, 2026 describes approval of the application to the Founding Partner Program and an advisory role. The original email has not been independently authenticated.</p>
+    <div class="proof-links left r"><a class="go" href="https://vraelis.com/news/financing-update" target="_blank" rel="noopener noreferrer">Financing update ↗</a><a class="go" href="https://nio.trade/" target="_blank" rel="noopener noreferrer">NIO Trade ↗</a><a class="go" href="https://www.linkedin.com/in/beamed/details/experience/" target="_blank" rel="noopener noreferrer">LinkedIn experience ↗</a></div>
+  </div>
 </section>
 
 <section class="chapter" id="proof" data-chapter="Proof at scale" aria-labelledby="proof-title">
   <div class="slide">
     <p class="kicker r">Proof at scale</p>
     <h2 class="display r" id="proof-title">Shipped to<br><span class="dim">millions.</span></h2>
-    <p class="body r">Games I built and contributed to reached billions of visits. Team-built security and child safety tools followed.</p>
+    <p class="body r">Games I built and contributed to reached billions of visits. I created and sold 75+ games and templates, own 417 RBXL project files and report approximately 50 additional public and private projects. I retain equity interests in several studios.</p>
   </div>
 
   <div class="slide center">
@@ -63,19 +70,19 @@ export const portfolioMarkup = `
     <p class="kicker r">Wider studio experience, Do Big Studios + Quataun</p>
     <h3 class="statement r">The wider scale <span class="dim">of the teams I joined.</span></h3>
     <div class="stats two r"><div class="card stat"><b>43.5B+</b><span>combined studio-portfolio visits</span></div><div class="card stat"><b>164M+</b><span>combined group memberships</span></div></div>
-    <p class="body r">I worked in <a href="https://www.linkedin.com/in/beamed/details/experience/" target="_blank" rel="noopener noreferrer">quality assurance at Do Big Studios</a> and in <a href="/evidence/quataun-role.jpg" target="_blank" rel="noopener noreferrer">operations at Quataun</a>.</p>
+    <p class="body r">I worked with <a href="https://www.linkedin.com/in/beamed/details/experience/" target="_blank" rel="noopener noreferrer">developers affiliated with Do Big Studios</a> and in <a href="/evidence/quataun-role.jpg" target="_blank" rel="noopener noreferrer">operations at Quataun</a>.</p>
     <p class="fine r">Do Big Studios: 38B visits and 145M+ memberships. Quataun: 5.5B+ visits and 19M+ memberships. Combined studio figures may include overlapping games and memberships.</p>
   </div>
 
-  <div class="slide">
+  <div class="slide" id="synapse">
     <p class="kicker r">Synapse X contributor, May 2023–October 2024</p>
     <h3 class="statement r">Roblox exploit execution. <span class="dim">Security research.</span></h3>
-    <p class="body r">I joined <a href="https://x.synapse.to" target="_blank" rel="noopener noreferrer">Synapse X</a> at 12 as a contributor. I worked with the team on software development, reverse engineering and compatibility as the Roblox client changed.</p>
+    <p class="body r">I joined <a href="https://x.synapse.to" target="_blank" rel="noopener noreferrer">Synapse X</a> at 12 as a contributor. I worked with the team on software development, reverse engineering and compatibility as the Roblox client changed. I report retaining a 15% equity interest before the project shut down.</p>
     <div class="stats two r"><div class="card stat"><b>8.5M+</b><span>reported project downloads</span></div><div class="card stat"><b>1.7M+</b><span>reported authorized users</span></div></div>
     <div class="proof-links left r"><a class="go" href="https://x.com/4Lulzy/status/2105738514021437881" target="_blank" rel="noopener noreferrer">Project reference ↗</a><a class="go" href="https://x.synapse.to" target="_blank" rel="noopener noreferrer">Shutdown message ↗</a><a class="go" href="https://www.linkedin.com/in/beamed/details/projects/" target="_blank" rel="noopener noreferrer">LinkedIn project details ↗</a></div>
   </div>
 
-  <div class="slide">
+  <div class="slide" id="easi">
     <p class="kicker r">EASI Child-Safety &amp; Cross-Experience Ban System, March–May 2025</p>
     <h3 class="statement r">Built to <span class="glow">keep kids safe.</span></h3>
     <p class="body r">I helped build and integrate a shared child-safety system for Roblox developers, connecting participating games to <a href="https://x.com/ModForDummies/status/1968072010778759389" target="_blank" rel="noopener noreferrer">EASI</a>’s moderation database: screening joining accounts, enforcing bans and generating structured incident records for review.</p>
@@ -186,7 +193,7 @@ export const portfolioMarkup = `
   <div class="slide center">
     <p class="kicker r">July 18, 2025, age 14</p>
     <h3 class="statement r">Product Design at Stanford. <span class="glow">Full tuition aid.</span></h3>
-    <p class="body r">Completed Stanford Pre-Collegiate Summer Institutes at 14, before high school.</p>
+    <p class="body r">Completed Stanford Pre-Collegiate Summer Institutes at 14, before high school. Also reports a NASA Space Apps award and a former research internship at Analog Devices.</p>
     <a class="evidence evidence-certificate r" href="/evidence/stanford.webp" target="_blank" rel="noopener" aria-label="Open Stanford completion certificate"><img src="/evidence/stanford.webp" alt="Nishanth Dasari’s Stanford Pre-Collegiate Product Design completion certificate, dated July 18, 2025" width="1209" height="925" loading="lazy" decoding="async"></a>
     <div class="proof-links r"><a class="go" href="https://summerinstitutes.spcs.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford Pre-Collegiate Summer Institutes ↗</a><a class="go" href="https://www.linkedin.com/in/beamed/details/honors/" target="_blank" rel="noopener noreferrer">LinkedIn honor ↗</a></div>
   </div>
