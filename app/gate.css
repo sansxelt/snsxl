@@ -71,7 +71,7 @@
   border: 2px solid #ffffff33;
   border-top-color: #fff;
 }
-.gate-submit svg, .gate-box svg {
+.gate-submit svg {
   width: 21px;
   height: 21px;
   fill: none;
@@ -80,64 +80,26 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.gate-submit:focus-visible, .gate-check input:focus-visible + .gate-box {
+.gate-submit:focus-visible {
   outline: 2px solid white;
   outline-offset: 3px;
 }
-.gate-check {
-  display: flex;
-  align-items: center;
-  position: relative;
-  min-height: 48px;
-  margin-top: 6px;
-  gap: 10px;
-  font-size: 14px;
-  line-height: 1.45;
-  color: #d5d5d5;
-  cursor: pointer;
-  -webkit-user-select: none;
-  user-select: none;
-}
-.gate-check input {
-  position: absolute;
-  width: 19px;
-  height: 19px;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-.gate-box {
-  pointer-events: none;
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 19px;
-  height: 19px;
-  border: 1.5px solid #858585;
-  border-radius: 5px;
-  background: #151515;
-  color: #101010;
-}
-.gate-box svg { width: 16px; height: 16px; stroke-width: 2.4; opacity: 0; }
-.gate-check input:checked + .gate-box { background: #f7f7f7; border-color: #f7f7f7; }
-.gate-check input:checked + .gate-box svg { opacity: 1; }
 .gate-context, .gate-status {
   color: #a6a6a6;
-  margin: 6px 0 0;
+  margin: 18px 0 0;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.55;
+  text-wrap: pretty;
 }
-.gate-status { position: absolute; width: 100%; color: white; }
+.gate-status { position: absolute; width: 100%; margin-top: 10px; color: white; }
 @media (hover: hover) {
-  .gate-check:hover { color: #fff; }
-  .gate-check:hover .gate-box { border-color: white; }
   .gate-submit:enabled:hover { background: white; }
   .gate-submit:enabled:hover svg { transform: translateX(2px); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .gate-inner { animation: gate-arrive .4s ease-out; }
   .gate.is-leaving .gate-inner { opacity: 0; transform: translateY(-8px); transition: opacity .4s ease, transform .4s ease; }
-  .gate-submit, .gate-submit svg, .gate-check, .gate-box, .gate-box svg, .gate-field {
+  .gate-submit, .gate-submit svg, .gate-field {
     transition: opacity .18s, transform .2s, color .18s, background-color .18s, border-color .18s, box-shadow .18s;
   }
   .gate-submit:enabled:active { transform: scale(.95); }
@@ -150,7 +112,5 @@
   .gate h1 { margin-bottom: 18px; }
 }
 @media (forced-colors: active) {
-  .gate-check input { opacity: 1; }
-  .gate-box { visibility: hidden; }
   .gate-submit { border: 1px solid ButtonText; }
 }

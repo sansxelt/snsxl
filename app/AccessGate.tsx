@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 
 export default function AccessGate() {
   const [password, setPassword] = useState("");
-  const [acknowledged, setAcknowledged] = useState(false);
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [opening, setOpening] = useState(false);
@@ -20,13 +19,13 @@ export default function AccessGate() {
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!password || !acknowledged || pending) return;
+    if (!password || pending) return;
     setBusy(true);
     setStatus("");
     try {
       const response = await fetch("/api/access", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password, acknowledged }), credentials: "same-origin", cache: "no-store",
+        body: JSON.stringify({ password }), credentials: "same-origin", cache: "no-store",
       });
       if (!response.ok) {
         if (response.status === 401) {
@@ -60,18 +59,13 @@ export default function AccessGate() {
           <input ref={input} id="portfolio-password" name="password" type="password"
             autoComplete="current-password" autoCapitalize="none" autoCorrect="off" spellCheck={false}
             placeholder="Password" value={password} maxLength={256} required readOnly={pending}
-            aria-describedby="access-status" onChange={event => { setPassword(event.target.value); setStatus(""); }} />
-          <button type="submit" className="gate-submit" aria-label="Unlock portfolio" disabled={!password || !acknowledged || pending}>
+            aria-describedby="access-note access-status" onChange={event => { setPassword(event.target.value); setStatus(""); }} />
+          <button type="submit" className="gate-submit" aria-label="Unlock portfolio" disabled={!password || pending}>
             {pending ? <span className="gate-spinner" aria-hidden="true" /> :
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>}
           </button>
         </div>
-        <label className="gate-check">
-          <input type="checkbox" checked={acknowledged} onChange={event => setAcknowledged(event.target.checked)} required disabled={pending} />
-          <span className="gate-box" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8" /></svg></span>
-          <span>I agree to keep this portfolio private.</span>
-        </label>
-        <p className="gate-context">Contact me directly to request access.</p>
+        <p className="gate-context" id="access-note">Access is by invitation only. To request a password, contact me where you received this link.</p>
         <p className="gate-status" id="access-status" role="status">{status}</p>
       </form>
     </main>

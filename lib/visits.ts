@@ -1,7 +1,7 @@
 import { get, list, put } from "@vercel/blob";
 import type { NextRequest } from "next/server";
 
-// Private log of successful unlocks where the visitor ticked the acknowledgement box.
+// Private log of successful password unlocks.
 // Each entry is one private JSON blob under visits/; only the owner page reads them.
 
 export type Visit = {
@@ -11,7 +11,6 @@ export type Visit = {
   country: string;
   device: string;
   userAgent: string;
-  acknowledged: boolean;
 };
 
 function describeDevice(ua: string) {
@@ -25,7 +24,7 @@ const header = (request: NextRequest, name: string) => {
   try { return value ? decodeURIComponent(value) : ""; } catch { return value ?? ""; }
 };
 
-export async function recordVisit(request: NextRequest, acknowledged: boolean) {
+export async function recordVisit(request: NextRequest) {
   // Only the live site records visits; local and preview runs never touch the log.
   if (!process.env.BLOB_READ_WRITE_TOKEN || process.env.VERCEL_ENV !== "production") return;
   const userAgent = (request.headers.get("user-agent") ?? "").slice(0, 400);
@@ -36,7 +35,6 @@ export async function recordVisit(request: NextRequest, acknowledged: boolean) {
     country: header(request, "x-vercel-ip-country"),
     device: describeDevice(userAgent),
     userAgent,
-    acknowledged,
   };
   const id = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
   await put(`visits/${id}.json`, JSON.stringify(visit), { access: "private", contentType: "application/json", addRandomSuffix: false });

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { createHash, timingSafeEqual } from "node:crypto";
 import { readVisits } from "@/lib/visits";
 
-// Owner-only log of who unlocked the site after ticking the acknowledgement box.
+// Owner-only log of successful password unlocks.
 // Open it with /visits?key=YOUR_KEY. A wrong or missing key returns a plain 404.
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Visits", robots: { index: false, follow: false } };
@@ -25,7 +25,7 @@ export default async function Visits({ searchParams }: { searchParams: Promise<{
   return (
     <main className="visits">
       <h1>Unlocks</h1>
-      <p className="visits-sub">{visits.length === 0 ? "Nobody has ticked the box and entered yet." : `${visits.length} ${visits.length === 1 ? "person has" : "people have"} ticked the box and entered. Times are Pacific.`}</p>
+      <p className="visits-sub">{visits.length === 0 ? "No unlocks yet." : `${visits.length} ${visits.length === 1 ? "unlock" : "unlocks"}. Times are Pacific.`}</p>
       <ol>
         {visits.map(v => (
           <li key={v.at + v.userAgent}>

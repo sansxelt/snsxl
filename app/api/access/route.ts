@@ -31,10 +31,8 @@ export async function POST(request: NextRequest) {
   const body = await request.text();
   if (body.length > 2048) return new NextResponse(null, { status: 413 });
   let password: unknown;
-  let acknowledged: unknown;
-  try { ({ password, acknowledged } = JSON.parse(body)); } catch { return new NextResponse(null, { status: 400 }); }
+  try { ({ password } = JSON.parse(body)); } catch { return new NextResponse(null, { status: 400 }); }
   if (typeof password !== "string" || !password || password.length > 256) return new NextResponse(null, { status: 400 });
-  if (acknowledged !== true) return new NextResponse(null, { status: 400 });
   const address = process.env.VERCEL === "1" && request.headers.get("x-vercel-forwarded-for");
   const wait = address && retryAfter(address);
   if (wait) return new NextResponse(null, { status: 429, headers: { "Cache-Control": "no-store", "Retry-After": String(wait) } });
@@ -45,7 +43,7 @@ export async function POST(request: NextRequest) {
   const response = NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
   response.cookies.set(COOKIE_NAME, token, { httpOnly: true, secure: process.env.VERCEL === "1" || request.nextUrl.protocol === "https:", sameSite: "lax", path: "/", maxAge: TOKEN_LIFETIME_SECONDS });
   after(async () => {
-    try { await recordVisit(request, true); }
+    try { await recordVisit(request); }
     catch { console.error("Could not record portfolio unlock."); }
   });
   return response;
