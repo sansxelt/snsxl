@@ -27,6 +27,8 @@ DM Sans font files are stored locally in `public/fonts`. The 3D scene is generat
 
 ## Reviewer access
 
-Both existing share URLs lead to the same redacted review page. The page, its metadata and the evidence files require a valid password session. Visitors only need the shared password to sign in. The first deployment of the new signing format invalidates all earlier cookies, including sessions issued by the retired password-free reviewer flow. The configured password stays the same.
+Anyone with `/review`, `/bypass283` or `/yc-w27` can view the redacted portfolio directly. Treat the links as shareable. They never create a login session. The main portfolio and original evidence still require the shared password, and the visit log still requires the owner key. Older password-free sessions remain invalid.
+
+The server checks the six approved review images against the hashes and masks in `lib/reviewer.ts`. Review any replacement image and its mask coordinates before updating its hash. The review route withholds a file if the hash changes. After updating the portfolio, run `node scripts/check-review-links.mjs` against a local production build (`npm run build` then `npm start`) to check the links and redactions.
 
 Keep this repository private. Application access checks protect the website, while source access includes the personal details and original evidence.

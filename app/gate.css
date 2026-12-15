@@ -51,6 +51,7 @@
   caret-color: white;
 }
 .gate-field input::placeholder { color: #999; opacity: 1; }
+.gate-field input:focus::placeholder { opacity: 0; }
 .gate-field input::-ms-reveal { display: none; }
 .gate-submit {
   position: absolute;
