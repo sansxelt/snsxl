@@ -27,4 +27,6 @@ DM Sans font files are stored locally in `public/fonts`. The 3D scene is generat
 
 ## Reviewer access
 
-`/yc-w27` grants the same seven-day portfolio session as the password flow, then redirects to `/`. It skips both the password and acknowledgement checkbox and unlocks portfolio evidence. Anyone holding this link can access the portfolio; it does not grant owner access to `/visits`. It does not record a checkbox acknowledgement. The ordinary index remains password protected for visitors without a valid session.
+Both existing share URLs lead to the same redacted review page. The page, its metadata and the evidence files require a valid password session. Signing in still requires acknowledging that the portfolio is private. The first deployment of the new signing format invalidates all earlier cookies, including sessions issued by the retired password-free reviewer flow. The configured password stays the same.
+
+Keep this repository private. Application access checks protect the website, while source access includes the personal details and original evidence.

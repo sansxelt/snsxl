@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { hasPortfolioAccess } from "@/lib/session";
+import AccessGate from "../AccessGate";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import sharp from "sharp";
@@ -8,7 +10,9 @@ import Scene from "../Scene";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Nishanth Dasari | Portfolio", robots: { index: false, follow: false, nocache: true } };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: await hasPortfolioAccess() ? "Nishanth Dasari | Portfolio" : "Private portfolio" };
+}
 
 type Box = [number,number,number,number];
 async function evidence(name: string, boxes: Box[] = []) {
@@ -45,8 +49,9 @@ function ageLine(now = new Date()) {
 }
 
 export default async function Review() {
-  // Share the original presentation, but never send private evidence URLs,
-  // original account identifiers or school details to an unauthenticated visitor.
+  if (!await hasPortfolioAccess()) return <AccessGate />;
+
+  // Keep the review copy redacted even for authenticated readers.
   const images = new Map(await Promise.all(Object.entries(approved).map(async ([name, boxes]) =>
     [name, await evidence(name, boxes)] as const)));
   let html = portfolioMarkup.replace("{{AGE_LINE}}", ageLine())

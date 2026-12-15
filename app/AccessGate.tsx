@@ -12,15 +12,15 @@ export default function AccessGate() {
   const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pending = busy || opening;
 
   useEffect(() => {
-    input.current?.focus();
     return () => { if (timer.current) clearTimeout(timer.current); };
   }, []);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!password || !acknowledged || busy || opening) return;
+    if (!password || !acknowledged || pending) return;
     setBusy(true);
     setStatus("");
     try {
@@ -29,39 +29,51 @@ export default function AccessGate() {
         body: JSON.stringify({ password, acknowledged }), credentials: "same-origin", cache: "no-store",
       });
       if (!response.ok) {
-        setStatus(response.status === 401 ? "Incorrect password. Try again." : "Couldn’t unlock right now. Try again.");
-        setPassword("");
-        input.current?.focus();
+        if (response.status === 401) {
+          setPassword("");
+          setStatus("Incorrect password. Try again.");
+          input.current?.focus();
+        } else if (response.status === 429) {
+          setStatus("Too many attempts. Try again in a minute.");
+        } else {
+          setStatus("Couldn’t unlock the portfolio. Please try again.");
+        }
         return;
       }
       setPassword("");
       setOpening(true);
-      const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 550;
+      const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 420;
       timer.current = setTimeout(() => router.refresh(), delay);
     } catch {
-      setStatus("Couldn’t connect. Try again.");
+      setStatus("Couldn’t connect. Please try again.");
     } finally {
       setBusy(false);
     }
   }
 
-  return <main className={`gate${opening ? " is-leaving" : ""}`} aria-label="Private portfolio">
-    <form className="gate-inner" onSubmit={submit} aria-busy={busy}>
-      <h1>This portfolio is private.</h1>
-      <label className="sr-only" htmlFor="portfolio-password">Password</label>
-      <div className="gate-field">
-        <input ref={input} id="portfolio-password" name="password" type="password" autoComplete="current-password" autoCapitalize="none" spellCheck={false} placeholder="Password" value={password} onChange={event => setPassword(event.target.value)} aria-describedby="access-status" required disabled={busy || opening} />
-        <button type="submit" disabled={!password || !acknowledged || busy || opening} aria-label="Unlock">
-          {busy ? <span className="gate-spinner" aria-hidden="true" /> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
-        </button>
-      </div>
-      <label className={`gate-check${acknowledged ? " is-on" : ""}`}>
-        <input type="checkbox" checked={acknowledged} onChange={event => setAcknowledged(event.target.checked)} required disabled={busy || opening} />
-        <span className="gate-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
-        <span>I understand this applicant has not yet finished high school or an equivalent.</span>
-      </label>
-      <p className="gate-context">This is my personal portfolio, shared with professional contacts and official reviewers. Access is restricted because of my public online presence. LinkedIn contacts and official reviewers can request access through <a href="https://www.linkedin.com/in/beamed/" target="_blank" rel="noopener noreferrer">LinkedIn</a>. If you already have the password, enter it above to open the portfolio.</p>
-      <p className="gate-status" id="access-status" role="status">{status}</p>
-    </form>
-  </main>;
+  return (
+    <main className={`gate${opening ? " is-leaving" : ""}`} aria-labelledby="access-title">
+      <form className="gate-inner" method="post" action="/api/access" onSubmit={submit} aria-busy={pending}>
+        <h1 id="access-title">This portfolio is private.</h1>
+        <label className="sr-only" htmlFor="portfolio-password">Password</label>
+        <div className="gate-field">
+          <input ref={input} id="portfolio-password" name="password" type="password"
+            autoComplete="current-password" autoCapitalize="none" autoCorrect="off" spellCheck={false}
+            placeholder="Password" value={password} maxLength={256} required readOnly={pending}
+            aria-describedby="access-status" onChange={event => { setPassword(event.target.value); setStatus(""); }} />
+          <button type="submit" className="gate-submit" aria-label="Unlock portfolio" disabled={!password || !acknowledged || pending}>
+            {pending ? <span className="gate-spinner" aria-hidden="true" /> :
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>}
+          </button>
+        </div>
+        <label className="gate-check">
+          <input type="checkbox" checked={acknowledged} onChange={event => setAcknowledged(event.target.checked)} required disabled={pending} />
+          <span className="gate-box" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8" /></svg></span>
+          <span>I agree to keep this portfolio private.</span>
+        </label>
+        <p className="gate-context">Contact me directly to request access.</p>
+        <p className="gate-status" id="access-status" role="status">{status}</p>
+      </form>
+    </main>
+  );
 }

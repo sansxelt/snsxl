@@ -1,15 +1,13 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { cookies } from "next/headers";
-import { COOKIE_NAME, verifyAccessToken } from "../../../lib/auth";
+import { hasPortfolioAccess } from "@/lib/session";
 
 const files = new Set(["stanford.webp", "linkedin-summer-2026.webp", "linkedin-october-2026.webp", "yc-email.webp", "evade-role.jpg", "tiny-lab-thumbnail.jpg", "quataun-role.jpg", "secretverse-role.jpg", "tiny-lab-role.jpg", "roblox-templates.png"]);
 export const runtime = "nodejs";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ name: string }> }) {
   const { name } = await params;
-  const token = (await cookies()).get(COOKIE_NAME)?.value;
-  if (!files.has(name) || !await verifyAccessToken(token)) {
+  if (!files.has(name) || !await hasPortfolioAccess()) {
     return new Response(null, { status: 404, headers: { "Cache-Control": "private, no-store" } });
   }
   const file = await readFile(join(process.cwd(), "assets", "evidence", name));

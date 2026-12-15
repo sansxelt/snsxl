@@ -29,11 +29,16 @@ export async function checkPassword(password: string): Promise<boolean> {
     return equal(derived, decodeBase64Url(expected));
   } catch { return false; }
 }
+// Earlier sessions could also come from password-free share links. Only
+// accept signatures issued by the password flow after that path was retired.
+function sessionMessage(expires: string) {
+  return encoder.encode(`portfolio:password:v2:${expires}`);
+}
 export async function createAccessToken(): Promise<string | null> {
   const key = await hmacKey();
   if (!key) return null;
   const expires = String(Math.floor(Date.now() / 1000) + TOKEN_LIFETIME_SECONDS);
-  const signature = new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(expires)));
+  const signature = new Uint8Array(await crypto.subtle.sign("HMAC", key, sessionMessage(expires)));
   return `${expires}.${encodeBase64Url(signature)}`;
 }
 export async function verifyAccessToken(token?: string): Promise<boolean> {
@@ -43,7 +48,7 @@ export async function verifyAccessToken(token?: string): Promise<boolean> {
   try {
     const key = await hmacKey();
     if (!key) return false;
-    return crypto.subtle.verify("HMAC", key, decodeBase64Url(encodedSignature), encoder.encode(expires));
+    return crypto.subtle.verify("HMAC", key, decodeBase64Url(encodedSignature), sessionMessage(expires));
   } catch { return false; }
 }
 export { COOKIE_NAME, TOKEN_LIFETIME_SECONDS };

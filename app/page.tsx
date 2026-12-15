@@ -1,6 +1,5 @@
-import { cookies } from "next/headers";
 import AccessGate from "./AccessGate";
-import { verifyAccessToken } from "@/lib/auth";
+import { hasPortfolioAccess } from "@/lib/session";
 import { portfolioMarkup } from "./portfolio-markup";
 import Presentation from "./Presentation";
 import Scene from "./Scene";
@@ -8,14 +7,10 @@ import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
 
-async function isAuthorized() {
-  return verifyAccessToken((await cookies()).get("portfolio_access")?.value);
-}
-
 export async function generateMetadata(): Promise<Metadata> {
-  return await isAuthorized()
-    ? { title: "Unlocked", description: "Founder and CEO of Vraelis, building identity and provenance for physical AI." }
-    : { title: "Locked", description: "Private portfolio. Access is shared privately with professional contacts and reviewers." };
+  return await hasPortfolioAccess()
+    ? { title: "Nishanth Dasari | Portfolio", description: "Founder and CEO of Vraelis, building identity and provenance for physical AI." }
+    : { title: "Private portfolio", description: "A password is required to view this portfolio." };
 }
 
 function ageLine(now = new Date()) {
@@ -27,6 +22,6 @@ function ageLine(now = new Date()) {
 }
 
 export default async function Home() {
-  if (!await isAuthorized()) return <AccessGate />;
+  if (!await hasPortfolioAccess()) return <AccessGate />;
   return <><Scene /><div dangerouslySetInnerHTML={{ __html: portfolioMarkup.replace("{{AGE_LINE}}", ageLine()) }} /><Presentation /></>;
 }

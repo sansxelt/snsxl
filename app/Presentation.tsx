@@ -6,7 +6,6 @@ import { useEffect } from "react";
 // keeps the slide counter current, and lets arrow keys / space / page keys step between slides.
 export default function Presentation() {
   useEffect(() => {
-    document.title = "Nishanth Dasari | Portfolio";
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const slides = Array.from(document.querySelectorAll<HTMLElement>(".slide"));
     const hudChapter = document.querySelector<HTMLElement>(".hud-chapter");

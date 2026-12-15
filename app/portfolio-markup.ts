@@ -1,3 +1,5 @@
+import "server-only";
+
 // Current profile facts reconciled with the owner-supplied LinkedIn PDF and expanded profile text on 2026-11-14.
 // See docs/profile-content-audit.md for source scope and retained historical material.
 export const portfolioMarkup = `
