@@ -9,7 +9,7 @@ export const portfolioMarkup = `
   <h2 class="statement hero-statement r">{{AGE_LINE}} I’ve been building <span class="glow">since I was 11.</span></h2>
   <div class="hero-facts r">
     <div class="card"><strong><span class="count" data-to="12.5" data-dec="1">12.5</span>B+ visits</strong><span>Lifetime visits on the Roblox games I’ve built and worked on.</span></div>
-    <div class="card"><strong>Founder &amp; CEO, Vraelis</strong><span>Identity and provenance for physical AI.</span></div>
+    <div class="card"><strong>Founder &amp; CEO, Vraelis</strong><span>Security, identity and provenance for physical AI.</span></div>
     <div class="card"><strong>Stanford Pre-Collegiate</strong><span>Product Design at 14, with full tuition aid.</span></div>
   </div>
 </section>
@@ -18,13 +18,13 @@ export const portfolioMarkup = `
   <div class="slide">
     <p class="kicker r">Building now</p>
     <h2 class="display r" id="now-title">From games to<br><span class="dim">companies.</span></h2>
-    <p class="body r">Games came first, then security and child safety. Today I’m Founder and CEO of <a href="https://vraelis.com/" target="_blank" rel="noopener noreferrer">Vraelis</a>, building identity and provenance for physical AI. I also serve as Executive Partner at <a href="https://foremake.com/" target="_blank" rel="noopener noreferrer">Foremake</a>, the holding company behind it.</p>
+    <p class="body r">After four years of building games and security systems, I’m now the solo founder of <a href="https://vraelis.com/" target="_blank" rel="noopener noreferrer">Vraelis</a>, building security infrastructure for physical AI, and <a href="https://foremake.com/" target="_blank" rel="noopener noreferrer">Foremake</a>, its intended parent company.</p>
   </div>
 
   <div class="slide">
     <p class="kicker r">Foremake, Inc.</p>
     <h3 class="statement r">Foremake. <span class="dim">A holding company.</span></h3>
-    <p class="body r">I founded Foremake and now serve as Executive Partner. It is the umbrella brand building and backing technology companies, including Vraelis. I lead product development and daily operations, funded by my earlier work. Previously named Zarkyr.</p>
+    <p class="body r">I founded Foremake to build and own independent technology companies. Vraelis is intended to become a separately incorporated operating subsidiary capable of raising its own capital. My long-term goal is to grow Foremake into a diversified technology group and eventually take it public.</p>
     <div class="cards two r">
       <div class="card partner"><small>Attended, 2026</small><b>Supabase Select</b></div>
       <div class="card partner"><small>Invited, 2026</small><b>Cloudflare Connect</b></div>
@@ -36,16 +36,16 @@ export const portfolioMarkup = `
   <div class="slide">
     <p class="kicker r">Vraelis, Founder &amp; CEO, July 2026–present</p>
     <h3 class="statement r">Identity and provenance <span class="glow">for physical AI.</span></h3>
-    <p class="body r">I’m building Vraelis around the identity of AI systems: which model was approved, what changed, and what a machine reports running. The work spans model integrity, machine trust and evidence for physical systems.</p>
-    <dl class="project-notes r"><div><dt>Shipping</dt><dd><a href="https://vraelis.com/prompto" target="_blank" rel="noopener noreferrer">Prompto</a> checks model files against a saved baseline and lets you inspect changes in its crystal viewer. Browser checks and command-line tools are also available.</dd></div><div><dt>In development</dt><dd><a href="https://vraelis.com/contour" target="_blank" rel="noopener noreferrer">Contour</a> connects an approved model release to what a receiving runtime reports loading. Its ONNX CPU experiment has internal tests.</dd></div><div><dt>Imprint</dt><dd>In the <a href="https://vraelis.com/imprint" target="_blank" rel="noopener noreferrer">Imprint preview</a>, you can give two controllers the same sensor fault, replay their first different decision and <a href="https://vraelis.com/imprint-workspace/reports/controller-comparison/shipping-report.pdf" target="_blank" rel="noopener noreferrer">compare the stopping outcomes</a>.</dd></div></dl>
-    <div class="proof-links left r"><a class="go" href="https://vraelis.com/" target="_blank" rel="noopener noreferrer">Vraelis ↗</a><a class="go" href="https://vraelis.com/roadmap" target="_blank" rel="noopener noreferrer">Product roadmap ↗</a><a class="go" href="https://docs.vraelis.com/evidence-and-observations" target="_blank" rel="noopener noreferrer">Contour evidence ↗</a><a class="go" href="https://vraelis.com/download" target="_blank" rel="noopener noreferrer">Prompto downloads ↗</a></div>
+    <p class="body r">I’m building an independent trust layer for robotics, autonomous systems and critical infrastructure. Vraelis connects model identity, authorized releases, runtime observations and operational evidence across hardware and software environments.</p>
+    <dl class="project-notes r"><div><dt>Onyx</dt><dd><a href="https://vraelis.com/onyx" target="_blank" rel="noopener noreferrer">Onyx</a> combines Prompto and Contour: SHA-256 model fingerprints, release approvals, fleet report comparisons and managed runtime observations through CLI, desktop, web and authenticated API workflows.</dd></div><div><dt>Imprint</dt><dd><a href="https://vraelis.com/imprint" target="_blank" rel="noopener noreferrer">Imprint</a> replays simulated machine decisions, compares sensor and controller behavior, and helps explain changes in physical outcomes.</dd></div><div><dt>Research</dt><dd>133/133 passing internal runtime tests in a controlled revision; ONNX disk-versus-session experiments and a 42-run braking simulation study. Research is independently published, not peer-reviewed.</dd></div></dl>
+    <div class="proof-links left r"><a class="go" href="https://vraelis.com/onyx" target="_blank" rel="noopener noreferrer">Onyx ↗</a><a class="go" href="https://vraelis.com/imprint" target="_blank" rel="noopener noreferrer">Imprint ↗</a><a class="go" href="https://research.vraelis.com/" target="_blank" rel="noopener noreferrer">Research ↗</a><a class="go" href="https://docs.vraelis.com/" target="_blank" rel="noopener noreferrer">Documentation ↗</a></div>
   </div>
 
   <div class="slide" id="ventures">
     <p class="kicker r">Ventures and advisory roles</p>
     <h3 class="statement r">Vraelis &amp; <span class="glow" id="nio">NIO Trade.</span></h3>
-    <p class="body r">Solo founder of Vraelis under Foremake, participating in Stripe Startups and targeting a $3M pre-seed by the end of Q2 2027 following discussions with Nassau Street Partners. This is a fundraising target, not a statement that funds have been received.</p>
-    <p class="body r">Founding board member (advisory) at NIO Trade, focused on founder perspective, partnerships and introductions. A founder-supplied acceptance-email screenshot dated December 4, 2026 describes approval of the application to the Founding Partner Program and an advisory role. The original email has not been independently authenticated.</p>
+    <p class="body r">Solo founder of Vraelis under Foremake. I pivoted from consumer AI to physical AI security in October 2026 after reporting $4,150 in earlier revenue and approximately 1,900 MAU. The current product is pre-revenue, with no external capital received. Accepted into Stripe Startups, Supabase Select and Resend Forward; Cloudflare Connect partner registration.</p>
+    <p class="body r">Founding board member (advisory) at NIO Trade, focused on founder perspective, partnerships and introductions. My appointment was communicated through an acceptance email for the Founding Partner Program in December 2026.</p>
     <div class="proof-links left r"><a class="go" href="https://vraelis.com/news/financing-update" target="_blank" rel="noopener noreferrer">Financing update ↗</a><a class="go" href="https://nio.trade/" target="_blank" rel="noopener noreferrer">NIO Trade ↗</a><a class="go" href="https://www.linkedin.com/in/beamed/details/experience/" target="_blank" rel="noopener noreferrer">LinkedIn experience ↗</a></div>
   </div>
 </section>
@@ -54,14 +54,14 @@ export const portfolioMarkup = `
   <div class="slide">
     <p class="kicker r">Proof at scale</p>
     <h2 class="display r" id="proof-title">Shipped to<br><span class="dim">millions.</span></h2>
-    <p class="body r">Games I built and contributed to reached billions of visits. I created and sold 75+ games and templates, own 417 RBXL project files and report approximately 50 additional public and private projects. I retain equity interests in several studios.</p>
+    <p class="body r">Retired from hands-on Roblox development after four years: 12.5B+ combined contributed visits, 25M+ community memberships, 75+ games and templates sold, 417 owned RBXL files and 50+ additional projects. I retain equity interests in several studios and report contributions to products generating eight-figure revenue.</p>
   </div>
 
   <div class="slide center">
     <p class="visit-date r" aria-hidden="true">Recorded total</p>
     <p class="big-num visits" data-to="12500000000" aria-label="12.5 billion">0</p>
     <p class="big-caption r">visits across games I directly built and contributed to.</p>
-    <p class="body r"><strong>20M+ group memberships</strong> across communities associated with that work.</p>
+    <p class="body r"><strong>25M+ group memberships</strong> across communities associated with that work.</p>
     <p class="fine r">Lifetime visits include repeat visits.</p>
     <div class="proof-links r"><a class="go verified" href="https://create.roblox.com/talent/creators/5715923454" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3.1-2.6 1.9-1 3-3.2-.1L12 22.2l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3.1-1-3.1 2.6-1.9 1-3 3.2.1z"></path><path d="M8.2 12.3l2.5 2.5 5.1-5.3" fill="none" stroke="#0b0d12" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>Roblox portfolio ↗</a></div>
   </div>
@@ -77,7 +77,7 @@ export const portfolioMarkup = `
   <div class="slide" id="synapse">
     <p class="kicker r">Synapse X contributor, May 2023–October 2024</p>
     <h3 class="statement r">Roblox exploit execution. <span class="dim">Security research.</span></h3>
-    <p class="body r">I joined <a href="https://x.synapse.to" target="_blank" rel="noopener noreferrer">Synapse X</a> at 12 as a contributor. I worked with the team on software development, reverse engineering and compatibility as the Roblox client changed. I report retaining a 15% equity interest before the project shut down.</p>
+    <p class="body r">I joined <a href="https://x.synapse.to" target="_blank" rel="noopener noreferrer">Synapse X</a> at 12 as a contributor. I contributed to software development and reverse engineering. I report having held a 15% equity interest before the project shut down.</p>
     <div class="stats two r"><div class="card stat"><b>8.5M+</b><span>reported project downloads</span></div><div class="card stat"><b>1.7M+</b><span>reported authorized users</span></div></div>
     <div class="proof-links left r"><a class="go" href="https://x.com/4Lulzy/status/2105738514021437881" target="_blank" rel="noopener noreferrer">Project reference ↗</a><a class="go" href="https://x.synapse.to" target="_blank" rel="noopener noreferrer">Shutdown message ↗</a><a class="go" href="https://www.linkedin.com/in/beamed/details/projects/" target="_blank" rel="noopener noreferrer">LinkedIn project details ↗</a></div>
   </div>
@@ -85,7 +85,7 @@ export const portfolioMarkup = `
   <div class="slide" id="easi">
     <p class="kicker r">EASI Child-Safety &amp; Cross-Experience Ban System, March–May 2025</p>
     <h3 class="statement r">Built to <span class="glow">keep kids safe.</span></h3>
-    <p class="body r">I helped build and integrate a shared child-safety system for Roblox developers, connecting participating games to <a href="https://x.com/ModForDummies/status/1968072010778759389" target="_blank" rel="noopener noreferrer">EASI</a>’s moderation database: screening joining accounts, enforcing bans and generating structured incident records for review.</p>
+    <p class="body r">I co-developed and helped integrate a shared child-safety system for Roblox developers, connecting participating games to <a href="https://x.com/ModForDummies/status/1968072010778759389" target="_blank" rel="noopener noreferrer">EASI</a>’s moderation database: screening joining accounts, enforcing bans and generating structured incident records for review.</p>
     <dl class="project-notes r"><div><dt>Scale</dt><dd>500K+ reported account bans across 14K+ Roblox experiences.</dd></div><div><dt>Contribution</dt><dd>Worked with Ruben Sim and the EASI reporting network to route account details, behavioral evidence and supporting records for investigation and escalation through Roblox’s official reporting channels.</dd></div></dl>
     <div class="proof-links left r"><a class="go" href="https://x.com/ModForDummies/status/1968072010778759389" target="_blank" rel="noopener noreferrer">What EASI is ↗</a><a class="go" href="https://erpsearcher.com" target="_blank" rel="noopener noreferrer">EASI integration ↗</a><a class="go" href="https://www.linkedin.com/in/beamed/details/projects/" target="_blank" rel="noopener noreferrer">LinkedIn project details ↗</a></div>
   </div>
@@ -94,7 +94,7 @@ export const portfolioMarkup = `
     <p class="kicker r">Games and communities</p>
     <div class="stats three r">
       <div class="card stat"><b><span class="count" data-to="75">75</span>+</b><span>games and templates sold</span></div>
-      <div class="card stat"><b><span class="count" data-to="20">20</span>M+</b><span>memberships across communities associated with my Roblox work</span></div>
+      <div class="card stat"><b><span class="count" data-to="25">25</span>M+</b><span>memberships across communities associated with my Roblox work</span></div>
       <div class="card stat"><b><span class="count" data-to="5">5</span></b><span>development groups credited across four years</span></div>
     </div>
     <p class="fine r">Contributor in <a href="https://www.roblox.com/communities/5693735/Hexagon-Development-Community" target="_blank" rel="noopener noreferrer">Hexagon Development Community</a> and <a href="https://www.roblox.com/communities/35541084/linh" target="_blank" rel="noopener noreferrer">/linh</a>. Former Technical Contributor and CTO at <a href="https://www.roblox.com/communities/35210397/Tiny-Lab-Studios" target="_blank" rel="noopener noreferrer">Tiny Lab Studios</a>. Founder of <a href="https://www.roblox.com/communities/35744692/Sansxel-Games" target="_blank" rel="noopener noreferrer">Sansxel Games</a>. Some work shipped under buyers’ names.</p>
@@ -180,7 +180,7 @@ export const portfolioMarkup = `
   <div class="slide">
     <p class="kicker r">Roblox, May 2022–April 2026</p>
     <h3 class="statement r">Four years <span class="dim">of building and shipping.</span></h3>
-    <p class="body r">Technical multi-venture entrepreneur across games and communities with 12.5B+ visits, 20M+ memberships and 75+ games sold. That role ended in April 2026; I retain equity interests. More recently, I’ve shared new work as a Tiny Lab Studios co-founder.</p>
+    <p class="body r">Technical multi-venture entrepreneur across games and communities with 12.5B+ visits, 25M+ memberships and 75+ games sold. That role ended in April 2026; I retain equity interests. More recently, I’ve shared new work as a Tiny Lab Studios co-founder.</p>
     <dl class="project-notes r"><div><dt>Tiny Lab Studios</dt><dd>Technical Contributor and CTO, September 2025–March 2026. An umbrella of Roblox groups with games reaching 2.5B+ visits.</dd></div><div><dt>Hexagon Development Community</dt><dd>Contract Technical Contributor, December 2023–February 2024. Asset-management integration for a community with 7M+ members and 10B+ visits.</dd></div></dl>
     <a class="go r" href="https://www.linkedin.com/in/beamed/details/experience/" target="_blank" rel="noopener noreferrer">Roblox roles and evidence ↗</a>
   </div>
@@ -193,7 +193,7 @@ export const portfolioMarkup = `
   <div class="slide center">
     <p class="kicker r">July 18, 2025, age 14</p>
     <h3 class="statement r">Product Design at Stanford. <span class="glow">Full tuition aid.</span></h3>
-    <p class="body r">Completed Stanford Pre-Collegiate Summer Institutes at 14, before high school. Also reports a NASA Space Apps award and a former research internship at Analog Devices.</p>
+    <p class="body r">Completed Stanford Pre-Collegiate Summer Institutes at 14, before high school. I also report a NASA Space Apps award, a Roblox DevRel Challenges Medal at 15, and a former research internship at Analog Devices.</p>
     <a class="evidence evidence-certificate r" href="/evidence/stanford.webp" target="_blank" rel="noopener" aria-label="Open Stanford completion certificate"><img src="/evidence/stanford.webp" alt="Nishanth Dasari’s Stanford Pre-Collegiate Product Design completion certificate, dated July 18, 2025" width="1209" height="925" loading="lazy" decoding="async"></a>
     <div class="proof-links r"><a class="go" href="https://summerinstitutes.spcs.stanford.edu/" target="_blank" rel="noopener noreferrer">Stanford Pre-Collegiate Summer Institutes ↗</a><a class="go" href="https://www.linkedin.com/in/beamed/details/honors/" target="_blank" rel="noopener noreferrer">LinkedIn honor ↗</a></div>
   </div>
@@ -215,6 +215,7 @@ export const portfolioMarkup = `
     <h2 class="display r" id="me-title">Born 30 minutes<br><span class="dim">from Roblox HQ.</span></h2>
     <p class="body r">Born in Mountain View; raised in Northern California. I live in Folsom now.</p>
     <p class="body r"><a href="https://www.linkedin.com/in/beamed/details/education/" target="_blank" rel="noopener noreferrer">Vista del Lago High School</a>, August 2025–May 2029 (expected). Pre-calculus and honors chemistry alongside my company work.</p>
+    <p class="body r">I’m completing the California Proficiency Program and pursuing independent learning and company-building. I am a finalist for the founding class of the Andreessen Horowitz Academy, with an official decision expected in January 2027.</p>
     <p class="body r">I still play Roblox. Away from the keyboard, I’m with friends.</p>
   </div>
 
@@ -224,13 +225,6 @@ export const portfolioMarkup = `
     <p class="body r">My Roblox account and portfolio disappeared in 2024. I rebuilt and started planning Scraplings.</p>
     <p class="body r">LinkedIn suspended my account at 15. It’s restored now: <a href="https://www.linkedin.com/in/beamed/" target="_blank" rel="noopener noreferrer">my profile is back online</a>.</p>
     <figure class="evidence-history r"><a class="evidence evidence-profile" href="/evidence/linkedin-october-2026.webp" target="_blank" rel="noopener" aria-label="Open restored LinkedIn profile screenshot"><img src="/evidence/linkedin-october-2026.webp" alt="Restored LinkedIn profile in October 2026 showing Nishanth Dasari as Founder and CEO of Foremake, Inc." width="870" height="492" loading="lazy" decoding="async"></a><figcaption>Restored profile, October 2026.</figcaption></figure>
-  </div>
-
-  <div class="slide center">
-    <p class="kicker r">What’s next</p>
-    <h3 class="statement r">Already building. <span class="glow">Ready to go further.</span></h3>
-    <p class="body r">I’m especially interested in <a href="https://www.ycombinator.com/apply" target="_blank" rel="noopener noreferrer">Y Combinator’s Winter 2027 batch (W27)</a> and <a href="https://theacademysf.com/" target="_blank" rel="noopener noreferrer">the Horowitz Andreessen Academy</a>, the a16z-incubated school opening in September 2027. I want to build alongside ambitious founders and learn from people who’ve done it before.</p>
-
   </div>
 
   <div class="slide center last">
