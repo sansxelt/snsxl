@@ -22,12 +22,21 @@ assert.ok(lock.includes('id="access-title"'));
 assert.ok(!/bypass283|yc-w27|linkedin|mailto:|nishanth|\/evidence\//i.test(lock));
 
 for (const path of ["/review", "/bypass283", "/yc-w27"]) {
-  const html = await (await get(path + "/?source=invite")).text();
+  const source = await (await get(path + "/?source=invite")).text();
+  const html = source.split("</main>")[0];
   assert.ok(html.includes('class="topbar"') && !html.includes('id="access-title"'), path);
-  assert.ok(!/linkedin|mailto:|[\w.+-]+@[\w.-]+\.[a-z]+|talent\/creators|Folsom|Vista del Lago|\{\{AGE_LINE\}\}|(?:src|href)="\/evidence\//i.test(html), path);
-  for (const id of ["now", "proof", "synapse", "easi", "path", "me", "projects"]) {
+  assert.ok(!/linkedin|mailto:|[\w.+-]+@[\w.-]+\.[a-z]+|talent\/creators|Folsom|Vista del Lago|\{\{AGE_LINE\}\}|(?:src|href)="\/evidence\//i.test(source), path);
+  for (const id of ["top", "now", "proof", "synapse", "easi", "path", "me", "ventures", "nio", "youth-engagement", "projects", "contact"]) {
     assert.ok(html.includes('id="' + id + '"'), path + "#" + id);
   }
+  assert.equal((html.match(/class="topbar-(?:cta|mail)" href="#contact"/g) || []).length, 2);
+  assert.equal((html.match(/class="slide(?: |")/g) || []).length, 9);
+  assert.equal((html.match(/12\.5B\+/g) || []).length, 1);
+  const lastSlide = html.split('class="slide center last"').at(-1).split("</main>")[0];
+  assert.ok(lastSlide.includes('id="contact"') && lastSlide.includes("Get in touch."), path);
+  assert.ok(lastSlide.includes('href="/#contact"'), path);
+  assert.ok(lastSlide.includes('href="https://vraelis.com/contact?topic=general"'), path);
+  assert.equal((html.match(/role="tab"/g) || []).length, 5);
   const images = Array.from(html.matchAll(/<img\b[^>]*src="([^"]+)"/g), match => match[1]);
   assert.deepEqual(images.sort(), names.map(name => path + "/evidence/" + name));
   for (const src of images) {

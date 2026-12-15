@@ -1,6 +1,6 @@
 # Nishanth Dasari portfolio
 
-Password-protected Next.js portfolio for the existing `snsxl` Vercel project. The site retains its animated 18-chapter layout, motion preferences, chapter navigation and private owner visit log.
+Password-protected Next.js portfolio for the existing `snsxl` Vercel project. The site retains its animated four-chapter layout with nine slides, motion preferences, chapter navigation and private owner visit log.
 
 ## Local development
 

@@ -27,33 +27,23 @@ export default function Presentation() {
 
     slides.forEach(slide => slide.querySelectorAll<HTMLElement>(".r").forEach((el, i) => { el.style.transitionDelay = `${i * 110}ms`; }));
 
-    const format = (v: number, dec: number) => dec ? v.toFixed(dec) : Math.round(v).toLocaleString("en-US");
-    function countUp(slide: HTMLElement) {
-      slide.querySelectorAll<HTMLElement>(".count").forEach(el => {
-        const to = Number(el.dataset.to), dec = Number(el.dataset.dec || 0);
-        if (reduce) { el.textContent = format(to, dec); return; }
-        const start = performance.now(), dur = 1600;
-        const step = (now: number) => {
-          const t = Math.min((now - start) / dur, 1), e = 1 - Math.pow(1 - t, 4);
-          el.textContent = format(to * e, dec);
-          if (t < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      });
+    // A password unlock replaces the gate in place, after the browser tried
+    // to follow the contact fragment on the locked page.
+    if (location.hash === "#contact") {
+      document.getElementById("contact")?.scrollIntoView({ behavior: "instant" });
     }
 
     // Count toward the recorded total without presenting invented monthly history.
     let visitsRun = 0;
-    function resetVisits(el: HTMLElement, date: HTMLElement | null) {
+    function resetVisits(el: HTMLElement) {
       visitsRun++;
       el.classList.remove("compressed");
       el.textContent = "0";
-      if (date) date.textContent = "Recorded total";
     }
     function countVisits(slide: HTMLElement) {
-      const el = slide.querySelector<HTMLElement>(".visits"), date = slide.querySelector<HTMLElement>(".visit-date");
+      const el = slide.querySelector<HTMLElement>(".visits");
       if (!el) return;
-      resetVisits(el, date);
+      resetVisits(el);
       const run = visitsRun, to = Number(el.dataset.to);
       const finish = () => {
         if (run !== visitsRun) return;
@@ -80,7 +70,7 @@ export default function Presentation() {
       if (ready) return;
       ready = true;
       document.documentElement.classList.add("is-ready");
-      pending.forEach(slide => { slide.classList.add("is-in"); countUp(slide); reveal.unobserve(slide); });
+      pending.forEach(slide => { slide.classList.add("is-in"); reveal.unobserve(slide); });
       pending.clear();
     };
     if (reduce) document.documentElement.classList.add("is-ready");
@@ -93,7 +83,7 @@ export default function Presentation() {
         if (!entry.isIntersecting) { pending.delete(entry.target as HTMLElement); continue; }
         if (!ready) { pending.add(entry.target as HTMLElement); continue; }
         const slide = entry.target as HTMLElement;
-        slide.classList.add("is-in"); countUp(slide); reveal.unobserve(slide);
+        slide.classList.add("is-in"); reveal.unobserve(slide);
       }
     }, { threshold: .25 });
     slides.forEach(s => reveal.observe(s));
@@ -108,7 +98,7 @@ export default function Presentation() {
         countVisits(visitsSlide);
       } else if (!entry.isIntersecting && visitsShown && visitsCounter) {
         visitsShown = false;
-        resetVisits(visitsCounter, visitsSlide?.querySelector<HTMLElement>(".visit-date") ?? null);
+        resetVisits(visitsCounter);
       }
     }, { threshold: 0 });
     if (visitsCounter) visitsWatch.observe(visitsCounter);
@@ -121,7 +111,7 @@ export default function Presentation() {
       current = idx;
       const chapter = slides[idx].closest<HTMLElement>("[data-chapter]")?.dataset.chapter ?? "";
       if (hudChapter && hudChapter.textContent !== chapter) hudChapter.textContent = chapter;
-      const chapterId = slides[idx].closest<HTMLElement>("section.chapter")?.id;
+      const chapterId = slides[idx].id === "contact" ? "contact" : slides[idx].closest<HTMLElement>("section.chapter")?.id;
       navLinks.forEach(a => a.classList.toggle("is-active", a.getAttribute("href") === `#${chapterId}`));
       placePill();
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -188,10 +178,12 @@ export default function Presentation() {
       stopFlight();
       stopWheel();
       const from = window.scrollY, to = Math.min(target.getBoundingClientRect().top + window.scrollY, document.documentElement.scrollHeight - window.innerHeight);
+      const contact = target.id === "contact";
+      if (contact) target.focus({ preventScroll: true });
       const distance = Math.abs(to - from);
       if (distance < 2) return;
       if (reduce) { window.scrollTo(0, to); return; }
-      const duration = Math.min(8000, Math.max(2400, 2000 + distance / window.innerHeight * 650));
+      const duration = contact ? 1200 : Math.min(3200, 950 + distance / window.innerHeight * 430);
       const run = ++travel, began = performance.now();
       const root = document.documentElement;
       root.style.scrollBehavior = "auto"; setTravelling(true);
