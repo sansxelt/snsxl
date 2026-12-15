@@ -142,7 +142,7 @@ function About({ audience }: { audience: Audience }) {
       <h2 id="me-title" className="folio-title r">Nishanth Dasari.</h2>
       <p className="folio-lead r">{"age" in audience && <>I’m {audience.age}. </>}I’m working through the California Proficiency Program while building my companies.</p>
       <dl className="folio-rows r">
-        <div><dt><External href="https://foremake.com/">Foremake</External></dt><dd>I founded Foremake to own Vraelis. My long-term goal is to take Foremake public.</dd></div>
+        <div><dt><External href="https://foremake.com/">Foremake, Inc.</External></dt><dd>I incorporated Foremake and plan for it to own a majority stake in Vraelis. My long-term goal is to take Foremake public.</dd></div>
         <div id="nio"><dt><External href="https://nio.trade/">NIO Trade</External></dt><dd>I joined the founding advisory board to help with partnerships and introductions.</dd></div>
         <div><dt>Academy</dt><dd>Finalist for the founding class of the Andreessen Horowitz Academy.</dd></div>
       </dl>
